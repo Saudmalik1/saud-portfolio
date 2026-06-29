@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saud Malik — AI Automation Engineer</title>
+<meta name="description" content="Saud Malik — AI Automation Engineer. n8n workflows, AI lead generation systems, automated outreach, and AI-powered dashboards." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1014;
+    --surface:#161922;
+    --surface-2:#1C2029;
+    --line:#2A2E38;
+    --text:#EDEDF0;
+    --muted:#9498A3;
+    --violet:#8B7FFF;
+    --violet-soft:#B3ABFF;
+    --amber:#FFB454;
+    --amber-soft:#FFCC8A;
+    --mono:'IBM Plex Mono', monospace;
+    --display:'Fraunces', serif;
+    --body:'Sora', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--violet);color:#0E1014;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,16,20,0.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .logo{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:0.2px;}
+  .logo span{color:var(--amber);}
+  .navlinks{display:flex;align-items:center;gap:30px;font-size:13.5px;color:var(--muted);font-weight:500;}
+  .navlinks a:hover{color:var(--violet-soft);}
+  .navlinks a.cv-link{color:var(--bg);background:var(--amber);padding:9px 18px;border-radius:30px;font-weight:600;}
+  .navlinks a.cv-link:hover{background:var(--amber-soft);color:var(--bg);}
+  @media(max-width:780px){ .navlinks a:not(.cv-link){display:none;} }
+
+  header.hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;position:relative;
+    background:
+      radial-gradient(ellipse 800px 500px at 80% 0%, rgba(139,127,255,0.14), transparent 65%),
+      radial-gradient(ellipse 600px 460px at 0% 90%, rgba(255,180,84,0.08), transparent 65%);
+  }
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;
+    opacity:0;animation:fadeUp .7s ease forwards;animation-delay:.1s;}
+  h1.headline{font-family:var(--display);font-weight:600;font-size:clamp(38px,6.2vw,70px);line-height:1.08;letter-spacing:-1px;max-width:840px;
+    opacity:0;animation:fadeUp .7s ease forwards;animation-delay:.25s;}
+  h1.headline em{font-style:italic;color:var(--violet-soft);}
+  .sub{margin-top:24px;font-size:18px;color:var(--muted);max-width:580px;
+    opacity:0;animation:fadeUp .7s ease forwards;animation-delay:.4s;}
+  .hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease forwards;animation-delay:.55s;}
+  .btn{font-family:var(--body);font-weight:600;font-size:14px;padding:14px 26px;border-radius:30px;border:1px solid var(--line);transition:all .2s ease;}
+  .btn.primary{background:var(--violet);color:#0E1014;border-color:var(--violet);}
+  .btn.primary:hover{background:var(--violet-soft);}
+  .btn.ghost{color:var(--text);}
+  .btn.ghost:hover{border-color:var(--amber);color:var(--amber-soft);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  .pipeline{margin-top:70px;opacity:0;animation:fadeUp .8s ease forwards;animation-delay:.7s;}
+  .pipeline-label{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+  .pipeline svg{width:100%;height:auto;display:block;}
+  .node{fill:var(--surface-2);stroke:var(--line);stroke-width:1;}
+  .node-label{font-family:var(--mono);font-size:11px;fill:var(--muted);}
+  .pulse{fill:var(--amber);}
+  .flow-line{stroke:var(--line);stroke-width:1.5;fill:none;}
+  .flow-anim{stroke:var(--violet-soft);stroke-width:2;fill:none;stroke-dasharray:6 10;animation:dash 3s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-160;}}
+
+  section{padding:104px 0;}
+  .section-label{font-family:var(--mono);font-size:12.5px;color:var(--violet-soft);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+  .section-label.a{color:var(--amber);}
+  h2.section-title{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:600;margin-bottom:16px;letter-spacing:-0.5px;}
+  .section-intro{color:var(--muted);max-width:620px;font-size:16.5px;margin-bottom:52px;}
+
+  .about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:start;}
+  .about-grid p{color:var(--muted);margin-bottom:17px;font-size:16.5px;}
+  .about-grid strong{color:var(--text);font-weight:600;}
+  .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:14px;}
+  .stat-card .num{font-family:var(--display);font-size:30px;color:var(--amber);font-weight:600;}
+  .stat-card .lbl{font-size:13.5px;color:var(--muted);margin-top:5px;}
+  @media(max-width:780px){.about-grid{grid-template-columns:1fr;}}
+
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  @media(max-width:780px){.project-grid{grid-template-columns:1fr;}}
+  .pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px;transition:border-color .25s ease, transform .25s ease, background .25s ease;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+  .pcard::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--violet),var(--amber));opacity:0;transition:opacity .25s ease;}
+  .pcard:hover{border-color:var(--violet);transform:translateY(-4px);background:var(--surface-2);}
+  .pcard:hover::before{opacity:1;}
+  .pcard .tag{font-family:var(--mono);font-size:11px;color:var(--violet-soft);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px;}
+  .pcard h3{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:11px;}
+  .pcard p{color:var(--muted);font-size:14.5px;flex-grow:1;}
+  .pcard .stack{margin-top:20px;display:flex;flex-wrap:wrap;gap:7px;}
+  .pcard .stack span{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:20px;}
+  .pcard .metric{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--amber-soft);border-top:1px solid var(--line);padding-top:16px;}
+
+  .process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media(max-width:780px){.process-row{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.process-row{grid-template-columns:1fr;}}
+  .step{padding:24px 0;border-top:2px solid var(--line);}
+  .step .stepnum{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:14px;display:block;}
+  .step h4{font-family:var(--display);font-size:17px;margin-bottom:8px;font-weight:600;}
+  .step p{color:var(--muted);font-size:13.5px;}
+
+  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  @media(max-width:780px){.skill-cols{grid-template-columns:1fr;}}
+  .skill-col h4{font-family:var(--mono);font-size:12.5px;color:var(--violet-soft);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:16px;}
+  .skill-col ul{list-style:none;}
+  .skill-col li{color:var(--muted);font-size:14.5px;padding:8px 0;border-bottom:1px solid var(--line);}
+
+  .contact-box{background:linear-gradient(135deg, var(--surface), var(--surface-2));border:1px solid var(--line);border-radius:18px;padding:56px;text-align:center;}
+  .contact-box h2{font-family:var(--display);font-size:clamp(26px,4vw,34px);margin-bottom:16px;font-weight:600;}
+  .contact-box p{color:var(--muted);margin-bottom:30px;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+  footer{text-align:center;padding:34px 0;font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px solid var(--line);}
+
+  /* ===== AMBIENT BACKGROUND BLOBS ===== */
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:0.55;}
+  .blob-1{width:480px;height:480px;background:radial-gradient(circle, rgba(139,127,255,0.35), transparent 70%);top:-180px;left:-160px;animation:float1 22s ease-in-out infinite;}
+  .blob-2{width:420px;height:420px;background:radial-gradient(circle, rgba(255,180,84,0.22), transparent 70%);bottom:-160px;right:-140px;animation:float2 26s ease-in-out infinite;}
+  @keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(60px,80px);}}
+  @keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(-50px,-60px);}}
+  body > *:not(.blob){position:relative;z-index:1;}
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .stagger.visible > *{opacity:1;transform:translateY(0);}
+  .stagger > *{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
+  .stagger > *:nth-child(1){transition-delay:.05s;}
+  .stagger > *:nth-child(2){transition-delay:.15s;}
+  .stagger > *:nth-child(3){transition-delay:.25s;}
+  .stagger > *:nth-child(4){transition-delay:.35s;}
+  .stagger > *:nth-child(5){transition-delay:.45s;}
+
+  /* glow pulse on CTA */
+  .btn.primary{position:relative;}
+  .btn.primary::after{content:'';position:absolute;inset:0;border-radius:30px;background:var(--violet);filter:blur(16px);opacity:0.5;z-index:-1;animation:glowPulse 2.6s ease-in-out infinite;}
+  @keyframes glowPulse{0%,100%{opacity:0.35;}50%{opacity:0.65;}}
+
+  .stat-card .num{transition:color .3s ease;}
+  .stat-card:hover{border-color:var(--amber);transform:translateY(-3px);transition:all .25s ease;}
+
+  .navlinks a:not(.cv-link){position:relative;}
+  .navlinks a:not(.cv-link)::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1.5px;background:var(--amber);transition:width .25s ease;}
+  .navlinks a:not(.cv-link):hover::after{width:100%;}
+
+  .step{transition:border-color .3s ease, transform .3s ease;}
+  .step:hover{border-color:var(--violet);transform:translateY(-3px);}
+
+  .skill-col li{transition:color .2s ease, padding-left .2s ease;}
+  .skill-col li:hover{color:var(--violet-soft);padding-left:6px;}
+
+  /* ===== LEAD FORM ===== */
+  .lead-form{max-width:520px;margin:0 auto 30px;display:flex;flex-direction:column;gap:14px;}
+  .form-row{display:flex;gap:14px;}
+  .form-row input, .lead-form textarea{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    padding:13px 16px;color:var(--text);font-family:var(--body);font-size:14.5px;
+    width:100%;transition:border-color .2s ease;
+  }
+  .form-row input:focus, .lead-form textarea:focus{outline:none;border-color:var(--violet);}
+  .lead-form textarea{resize:vertical;min-height:90px;}
+  .lead-form .btn{align-self:center;cursor:pointer;}
+  .form-status{font-family:var(--mono);font-size:13px;color:var(--muted);min-height:18px;}
+  .form-status.ok{color:var(--amber-soft);}
+  .form-status.err{color:#FF8A8A;}
+  @media(max-width:560px){.form-row{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Saud<span>.</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="cv-link" href="Saud_Malik_CV.docx" download>Download CV</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">AI Automation Engineer · Pakistan</div>
+    <h1 class="headline">I turn manual business work into <em>systems that run themselves.</em></h1>
+    <p class="sub">I design and build n8n automation pipelines, AI agents, and lead generation systems — replacing scraping, data entry, and outreach with workflows that just run.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#work">View my work</a>
+      <a class="btn ghost" href="Saud_Malik_CV.docx" download>Download CV</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipeline-label">// a typical pipeline I build</div>
+      <svg viewBox="0 0 980 130" xmlns="http://www.w3.org/2000/svg">
+        <path class="flow-line" d="M70,65 H230 M340,65 H500 M610,65 H770 M880,65 H910"/>
+        <path class="flow-anim" d="M70,65 H230 M340,65 H500 M610,65 H770 M880,65 H910"/>
+
+        <rect class="node" x="10" y="35" width="120" height="60" rx="10"/>
+        <text class="node-label" x="70" y="60" text-anchor="middle">Scrape</text>
+        <text class="node-label" x="70" y="76" text-anchor="middle" opacity="0.6">leads</text>
+
+        <rect class="node" x="280" y="35" width="120" height="60" rx="10"/>
+        <text class="node-label" x="340" y="60" text-anchor="middle">Find</text>
+        <text class="node-label" x="340" y="76" text-anchor="middle" opacity="0.6">emails</text>
+
+        <rect class="node" x="550" y="35" width="120" height="60" rx="10"/>
+        <text class="node-label" x="610" y="60" text-anchor="middle">AI</text>
+        <text class="node-label" x="610" y="76" text-anchor="middle" opacity="0.6">personalize</text>
+
+        <rect class="node" x="820" y="35" width="140" height="60" rx="10"/>
+        <text class="node-label" x="890" y="60" text-anchor="middle">Send</text>
+        <text class="node-label" x="890" y="76" text-anchor="middle" opacity="0.6">+ track</text>
+
+        <circle class="pulse" cx="70" cy="115" r="3"/>
+        <circle class="pulse" cx="340" cy="115" r="3" opacity="0.5"/>
+        <circle class="pulse" cx="610" cy="115" r="3" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">I build the boring stuff so businesses don't have to.</h2>
+    <div class="about-grid reveal">
+      <div>
+        <p>I'm an <strong>AI Automation Engineer</strong> focused on one problem: businesses lose hours every week to repetitive manual work — finding leads, entering data, sending the same outreach emails one by one. I design <strong>n8n workflows</strong> and <strong>AI agents</strong> that take that work off their plate entirely.</p>
+        <p>My approach is end-to-end: scraping and structuring raw data, verifying and cleaning it, personalizing outreach with AI, and wiring it all into tools businesses already use — Google Sheets, CRMs, email platforms — so nothing needs to be manually touched again.</p>
+        <p>I've also built the dashboards and demo tools that make these systems easy for clients to see and trust before they buy in.</p>
+      </div>
+      <div>
+        <div class="stat-card"><div class="num">26</div><div class="lbl">business categories covered by one automated outreach system</div></div>
+        <div class="stat-card"><div class="num">4+</div><div class="lbl">end-to-end automation projects shipped</div></div>
+        <div class="stat-card"><div class="num">0</div><div class="lbl">manual data entry steps in my pipelines</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-label a">Selected Work</div>
+    <h2 class="section-title">Projects I've built</h2>
+    <p class="section-intro">Real systems, not concepts — built end-to-end and either live or demo-deployed.</p>
+    <div class="project-grid stagger reveal" id="projectGrid">
+
+      <div class="pcard">
+        <div class="tag">Lead Generation · n8n</div>
+        <h3>AI Cold Outreach &amp; Lead Generation System</h3>
+        <p>A full n8n pipeline: a lead scraper pulls business data, an AI-driven email finder verifies contacts, and a Brevo-powered sender dispatches personalized outreach — with category-specific pitch copy across 26 different business types.</p>
+        <div class="stack"><span>n8n</span><span>Brevo</span><span>Overpass API</span><span>Email Verification</span></div>
+        <div class="metric">→ 26 categories, fully automated</div>
+      </div>
+
+      <div class="pcard">
+        <div class="tag">Client Demos · Netlify</div>
+        <h3>AI Business Automation Demo Suite</h3>
+        <p>Two live, deployable dashboards used to pitch an "AI Business Automation Package" to local service businesses — a clinic-specific variant and a general business variant — both showing what automated management software could look like for a client.</p>
+        <div class="stack"><span>Netlify</span><span>AI Dashboards</span><span>Web App</span></div>
+        <div class="metric">→ 2 live demo variants deployed</div>
+      </div>
+
+      <div class="pcard">
+        <div class="tag">Data Pipeline · Google Sheets</div>
+        <h3>AI Data Entry &amp; Validation Workflow</h3>
+        <p>An automated workflow that scrapes business data, runs it through a strict cleanup pass to strip junk characters, and writes validated, structured records directly into Google Sheets — removing manual data entry completely.</p>
+        <div class="stack"><span>n8n</span><span>Google Sheets API</span><span>Data Cleaning</span></div>
+        <div class="metric">→ zero manual entry, fully validated</div>
+      </div>
+
+      <div class="pcard">
+        <div class="tag">SaaS Concept · Risk Tools</div>
+        <h3>ST Guard — Trading Risk Management Platform</h3>
+        <p>An AI-assisted risk management platform designed for funded-account traders: live account monitoring, daily loss protection, performance analytics, and real-time alerts to enforce discipline automatically.</p>
+        <div class="stack"><span>AI Agents</span><span>Risk Analytics</span><span>SaaS</span></div>
+        <div class="metric">→ built from real trader risk needs</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-label">How I Work</div>
+    <h2 class="section-title">From manual mess to running system</h2>
+    <div class="process-row stagger reveal">
+      <div class="step"><span class="stepnum">01</span><h4>Map the workflow</h4><p>Identify every manual step in the current process and where it breaks or wastes time.</p></div>
+      <div class="step"><span class="stepnum">02</span><h4>Build the pipeline</h4><p>Wire it together in n8n — scraping, AI processing, validation, and delivery, end to end.</p></div>
+      <div class="step"><span class="stepnum">03</span><h4>Test on real data</h4><p>Run it against real leads and edge cases until it's reliable, not just demo-ready.</p></div>
+      <div class="step"><span class="stepnum">04</span><h4>Hand off &amp; monitor</h4><p>Deploy it, document it, and keep it monitored so it keeps running without me.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-label a">Toolkit</div>
+    <h2 class="section-title">Skills &amp; stack</h2>
+    <div class="skill-cols stagger reveal">
+      <div class="skill-col">
+        <h4>AI &amp; Automation</h4>
+        <ul>
+          <li>Claude AI / Prompt Engineering</li>
+          <li>n8n Workflow Automation</li>
+          <li>AI Agents</li>
+          <li>API Integration</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Data &amp; Outreach</h4>
+        <ul>
+          <li>Web Scraping</li>
+          <li>Lead Generation &amp; Verification</li>
+          <li>Brevo Email Automation</li>
+          <li>Google Sheets / CRM Workflows</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Development</h4>
+        <ul>
+          <li>AI Web Applications &amp; Dashboards</li>
+          <li>Netlify Deployment</li>
+          <li>Business Automation Tools</li>
+          <li>Documentation &amp; Handoff</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Have manual work that should run itself?</h2>
+      <p>Open to automation projects, AI workflow builds, and lead generation systems.</p>
+      <form id="leadForm" class="lead-form">
+        <div class="form-row">
+          <input type="text" id="lf-name" name="name" placeholder="Your name" required maxlength="200" />
+          <input type="email" id="lf-email" name="email" placeholder="Your email" required maxlength="200" />
+        </div>
+        <textarea id="lf-message" name="message" placeholder="Tell me what you need automated..." required maxlength="5000" rows="4"></textarea>
+        <button type="submit" class="btn primary" id="lf-submit">Send message</button>
+        <p id="lf-status" class="form-status"></p>
+      </form>
+      <div class="contact-links">
+        <a class="btn ghost" href="mailto:saudmalik5u@gmail.com">saudmalik5u@gmail.com</a>
+        <a class="btn ghost" href="tel:+923259548624">+92 325 9548624</a>
+        <a class="btn ghost" href="Saud_Malik_CV.docx" download>Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Saud Malik — All rights reserved.
+</footer>
+
+<script>
+  // scroll-reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // count-up stats
+  const nums = document.querySelectorAll('.stat-card .num');
+  const counted = new WeakSet();
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting && !counted.has(e.target)){
+        counted.add(e.target);
+        const target = parseInt(e.target.textContent, 10);
+        if(!isNaN(target)){
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target/30));
+          const tick = ()=>{
+            cur += step;
+            if(cur >= target){ e.target.textContent = target + (e.target.dataset.suffix||''); return; }
+            e.target.textContent = cur;
+            requestAnimationFrame(tick);
+          };
+          tick();
+        }
+      }
+    });
+  },{threshold:0.4});
+  nums.forEach(n=>{
+    const txt = n.textContent.trim();
+    if(/^\d+\+?$/.test(txt)){
+      if(txt.endsWith('+')) n.dataset.suffix = '+';
+      n.textContent = '0';
+      cio.observe(n);
+    }
+  });
+
+  // contact form -> backend
+  const leadForm = document.getElementById('leadForm');
+  if (leadForm) {
+    leadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('lf-status');
+      const submitBtn = document.getElementById('lf-submit');
+      const payload = {
+        name: document.getElementById('lf-name').value.trim(),
+        email: document.getElementById('lf-email').value.trim(),
+        message: document.getElementById('lf-message').value.trim(),
+      };
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Sending...';
+      statusEl.className = 'form-status';
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          statusEl.textContent = "Thanks — I'll get back to you soon.";
+          statusEl.className = 'form-status ok';
+          leadForm.reset();
+        } else {
+          statusEl.textContent = data.error || 'Something went wrong. Please try again.';
+          statusEl.className = 'form-status err';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Network error. Please try again or email me directly.';
+        statusEl.className = 'form-status err';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // dynamic projects from backend (falls back to hardcoded cards already in HTML if it fails)
+  (async () => {
+    const grid = document.getElementById('projectGrid');
+    if (!grid) return;
+    try {
+      const res = await fetch('/api/projects');
+      if (!res.ok) return;
+      const projects = await res.json();
+      if (!Array.isArray(projects) || projects.length === 0) return;
+      grid.innerHTML = projects.map(p => {
+        const stackTags = (p.stack || '').split(',').filter(Boolean)
+          .map(s => `<span>${s.trim()}</span>`).join('');
+        return `
+          <div class="pcard">
+            <div class="tag">${p.tag || ''}</div>
+            <h3>${p.title}</h3>
+            <p>${p.description}</p>
+            <div class="stack">${stackTags}</div>
+            <div class="metric">→ ${p.metric || ''}</div>
+          </div>`;
+      }).join('');
+    } catch (err) {
+      // silently keep the hardcoded fallback cards
+    }
+  })();
+</script>
+
+</body>
+</html>

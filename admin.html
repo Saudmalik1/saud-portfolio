@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Saud Malik</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1014; --surface:#161922; --surface-2:#1C2029; --line:#2A2E38;
+    --text:#EDEDF0; --muted:#9498A3; --violet:#8B7FFF; --amber:#FFB454;
+    --mono:'IBM Plex Mono', monospace; --body:'Sora', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);padding:40px 20px;}
+  .wrap{max-width:920px;margin:0 auto;}
+  h1{font-size:24px;margin-bottom:6px;}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:30px;}
+  input, textarea{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+    padding:11px 14px;color:var(--text);font-family:var(--body);font-size:14px;width:100%;
+  }
+  input:focus, textarea:focus{outline:none;border-color:var(--violet);}
+  button{
+    background:var(--violet);color:#0E1014;border:none;border-radius:8px;
+    padding:11px 18px;font-weight:600;cursor:pointer;font-family:var(--body);font-size:14px;
+  }
+  button:hover{opacity:0.9;}
+  button.danger{background:#FF6B6B;}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px;}
+  .login-box{max-width:360px;margin:120px auto;text-align:center;}
+  .login-box input{margin-bottom:12px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th, td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);}
+  th{color:var(--muted);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px;}
+  .badge{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);}
+  .badge.new{color:var(--amber);border-color:var(--amber);}
+  .badge.contacted{color:var(--violet);border-color:var(--violet);}
+  .badge.closed{color:var(--muted);}
+  select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:var(--body);font-size:12.5px;}
+  .tabs{display:flex;gap:10px;margin-bottom:24px;}
+  .tabs button{background:var(--surface);border:1px solid var(--line);color:var(--muted);}
+  .tabs button.active{background:var(--violet);color:#0E1014;border-color:var(--violet);}
+  .row{display:flex;gap:10px;margin-bottom:10px;}
+  .row > *{flex:1;}
+  .hidden{display:none;}
+  .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+  .empty{color:var(--muted);font-size:14px;padding:20px 0;text-align:center;}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-box">
+  <h1>Admin Access</h1>
+  <p class="sub">Enter your admin password</p>
+  <input type="password" id="passwordInput" placeholder="Password" />
+  <button onclick="login()" style="width:100%">Log in</button>
+  <p id="loginError" class="sub" style="color:#FF6B6B;"></p>
+</div>
+
+<div id="dashboard" class="wrap hidden">
+  <div class="top-row">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="sub">Manage leads and portfolio projects</p>
+    </div>
+    <button class="ghost" onclick="logout()">Log out</button>
+  </div>
+
+  <div class="tabs">
+    <button id="tabLeadsBtn" class="active" onclick="showTab('leads')">Leads</button>
+    <button id="tabProjectsBtn" onclick="showTab('projects')">Projects</button>
+  </div>
+
+  <div id="leadsTab">
+    <div class="card">
+      <table>
+        <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Message</th><th>Status</th></tr></thead>
+        <tbody id="leadsBody"></tbody>
+      </table>
+      <p id="leadsEmpty" class="empty hidden">No leads yet.</p>
+    </div>
+  </div>
+
+  <div id="projectsTab" class="hidden">
+    <div class="card">
+      <h3 style="margin-bottom:14px;font-size:16px;">Add / edit project</h3>
+      <input type="hidden" id="proj-id" />
+      <div class="row">
+        <input id="proj-tag" placeholder="Tag (e.g. Lead Generation · n8n)" />
+        <input id="proj-metric" placeholder="Metric (e.g. 26 categories automated)" />
+      </div>
+      <div class="row">
+        <input id="proj-title" placeholder="Project title" />
+      </div>
+      <div class="row">
+        <textarea id="proj-desc" placeholder="Description" rows="3"></textarea>
+      </div>
+      <div class="row">
+        <input id="proj-stack" placeholder="Stack, comma separated (e.g. n8n, Brevo, API)" />
+        <input id="proj-order" type="number" placeholder="Sort order (0,1,2...)" />
+      </div>
+      <button onclick="saveProject()">Save project</button>
+      <button class="ghost" onclick="clearProjectForm()" style="margin-left:8px;">Clear</button>
+    </div>
+    <div id="projectsList"></div>
+  </div>
+</div>
+
+<script>
+  const PW_KEY = 'sm_admin_pw';
+
+  function getPw(){ return sessionStorage.getItem(PW_KEY) || ''; }
+
+  async function login(){
+    const pw = document.getElementById('passwordInput').value;
+    sessionStorage.setItem(PW_KEY, pw);
+    const ok = await testAuth();
+    if(ok){
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      loadLeads();
+      loadProjects();
+    } else {
+      document.getElementById('loginError').textContent = 'Incorrect password.';
+      sessionStorage.removeItem(PW_KEY);
+    }
+  }
+
+  function logout(){
+    sessionStorage.removeItem(PW_KEY);
+    location.reload();
+  }
+
+  async function testAuth(){
+    try{
+      const res = await fetch('/api/leads', { headers: { 'x-admin-password': getPw() } });
+      return res.ok;
+    }catch(e){ return false; }
+  }
+
+  function showTab(tab){
+    document.getElementById('leadsTab').classList.toggle('hidden', tab !== 'leads');
+    document.getElementById('projectsTab').classList.toggle('hidden', tab !== 'projects');
+    document.getElementById('tabLeadsBtn').classList.toggle('active', tab === 'leads');
+    document.getElementById('tabProjectsBtn').classList.toggle('active', tab === 'projects');
+  }
+
+  async function loadLeads(){
+    const res = await fetch('/api/leads', { headers: { 'x-admin-password': getPw() } });
+    if(!res.ok) return;
+    const leads = await res.json();
+    const body = document.getElementById('leadsBody');
+    const empty = document.getElementById('leadsEmpty');
+    if(leads.length === 0){ body.innerHTML=''; empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+    body.innerHTML = leads.map(l => `
+      <tr>
+        <td>${new Date(l.created_at).toLocaleDateString()}</td>
+        <td>${escapeHtml(l.name)}</td>
+        <td><a href="mailto:${escapeHtml(l.email)}" style="color:var(--violet)">${escapeHtml(l.email)}</a></td>
+        <td style="max-width:280px;">${escapeHtml(l.message)}</td>
+        <td>
+          <select onchange="updateStatus(${l.id}, this.value)">
+            <option value="new" ${l.status==='new'?'selected':''}>New</option>
+            <option value="contacted" ${l.status==='contacted'?'selected':''}>Contacted</option>
+            <option value="closed" ${l.status==='closed'?'selected':''}>Closed</option>
+          </select>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function updateStatus(id, status){
+    await fetch('/api/leads', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'x-admin-password': getPw() },
+      body: JSON.stringify({ id, status })
+    });
+  }
+
+  async function loadProjects(){
+    const res = await fetch('/api/projects');
+    const projects = await res.json();
+    const list = document.getElementById('projectsList');
+    list.innerHTML = projects.map(p => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start;">
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--violet);margin-bottom:6px;">${escapeHtml(p.tag||'')}</div>
+            <strong>${escapeHtml(p.title)}</strong>
+            <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">${escapeHtml(p.description)}</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="ghost" onclick='editProject(${JSON.stringify(p)})'>Edit</button>
+            <button class="danger" onclick="deleteProject(${p.id})">Delete</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function editProject(p){
+    document.getElementById('proj-id').value = p.id;
+    document.getElementById('proj-tag').value = p.tag || '';
+    document.getElementById('proj-title').value = p.title || '';
+    document.getElementById('proj-desc').value = p.description || '';
+    document.getElementById('proj-stack').value = p.stack || '';
+    document.getElementById('proj-metric').value = p.metric || '';
+    document.getElementById('proj-order').value = p.sort_order || 0;
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function clearProjectForm(){
+    ['proj-id','proj-tag','proj-title','proj-desc','proj-stack','proj-metric','proj-order'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  async function saveProject(){
+    const id = document.getElementById('proj-id').value;
+    const payload = {
+      tag: document.getElementById('proj-tag').value,
+      title: document.getElementById('proj-title').value,
+      description: document.getElementById('proj-desc').value,
+      stack: document.getElementById('proj-stack').value,
+      metric: document.getElementById('proj-metric').value,
+      sort_order: parseInt(document.getElementById('proj-order').value || '0', 10),
+    };
+    if(!payload.title || !payload.description){ alert('Title and description are required.'); return; }
+    if(id) payload.id = parseInt(id, 10);
+    await fetch('/api/projects', {
+      method: id ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-password': getPw() },
+      body: JSON.stringify(payload)
+    });
+    clearProjectForm();
+    loadProjects();
+  }
+
+  async function deleteProject(id){
+    if(!confirm('Delete this project?')) return;
+    await fetch('/api/projects', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json', 'x-admin-password': getPw() },
+      body: JSON.stringify({ id })
+    });
+    loadProjects();
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  }
+
+  // auto-login if password already in session
+  (async () => {
+    if(getPw()){
+      const ok = await testAuth();
+      if(ok){
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        loadLeads();
+        loadProjects();
+      }
+    }
+  })();
+</script>
+</body>
+</html>

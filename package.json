@@ -1,0 +1,9 @@
+{
+  "name": "saud-malik-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@netlify/database": "^1.0.0",
+    "@netlify/functions": "^2.8.1"
+  }
+}
